@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Host must match the canonical tags in index.html and commercial/index.html.
+     When antonislandscaping.com goes live, change the host here and in robots.txt
+     in the same commit that changes the canonicals. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://antonis-landscaping-website.vercel.app/</loc></url>
+  <url><loc>https://antonis-landscaping-website.vercel.app/commercial</loc></url>
+</urlset>
