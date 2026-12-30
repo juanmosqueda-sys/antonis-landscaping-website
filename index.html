@@ -7,8 +7,9 @@
 <meta name="description" content="Licensed, fully insured Los Angeles landscaping company. Weekly maintenance, full installs, drought-tolerant conversions, LADWP rebate assistance. Free estimates." />
 <meta name="keywords" content="Los Angeles landscaper, landscape maintenance LA, drought-tolerant landscaping Los Angeles, turf replacement rebate, LADWP landscaper, landscape design Los Angeles, San Fernando Valley landscaper" />
 <meta name="theme-color" content="#093d77" />
-<link rel="icon" href="assets/logo.png" type="image/png" />
-<link rel="apple-touch-icon" href="assets/logo.png" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/assets/icon-192.png" type="image/png" sizes="192x192" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
 <meta name="robots" content="index, follow" />
 <!-- Canonical/OG point to the current live domain. When antonislandscaping.com
      is repointed to this Vercel site, swap these (and the schema url/@id below)
@@ -124,7 +125,7 @@
 <!-- ============ NAV ============ -->
 <header class="nav" id="nav">
   <div class="nav-in">
-    <a href="#top" class="brand"><img src="assets/logo.png" alt="Antoni's Landscaping logo" width="42" height="42" /><b>Antoni's&nbsp;Landscaping</b></a>
+    <a href="#top" class="brand"><img src="/assets/logo-nav.png" alt="Antoni's Landscaping logo" width="42" height="42" /><b>Antoni's&nbsp;Landscaping</b></a>
     <nav class="nav-links" aria-label="Primary">
       <a href="#services">Services</a>
       <a href="#work">Our Work</a>
@@ -156,7 +157,7 @@
       <p class="hero-proof">CSLB #768466 &middot; Licensed, bonded and insured &middot; Written quote within 48 hours</p>
     </div>
     <div class="hero-media">
-      <img class="main" src="assets/photos/10_pool_palms_HERO_web.jpg" alt="Backyard designed and built by Antoni's Landscaping: date palms, artificial turf, large-format pavers with turf joints, and a spa and pool edge" decoding="async" />
+      <img class="main" src="assets/photos/10_pool_palms_HERO_web.jpg" fetchpriority="high" alt="Backyard designed and built by Antoni's Landscaping: date palms, artificial turf, large-format pavers with turf joints, and a spa and pool edge" decoding="async" />
     </div>
   </div>
 </section>
@@ -256,7 +257,7 @@
 </section>
 
 <!-- ============ DROUGHT / LADWP RIBBON ============ -->
-<section class="ribbon" style="--bg:url('assets/photos/11_pool_loungers_ribbon_web.jpg');">
+<section class="ribbon" style="--bg:url('/assets/photos/11_pool_loungers_ribbon_web.jpg');">
   <div class="container ribbon-in">
     <span class="eyebrow">LADWP turf replacement rebate</span>
     <h2>Replace the lawn. LADWP pays you per square foot.</h2>
@@ -343,7 +344,7 @@
     </div>
     <div class="chat-card">
       <header class="chat-head">
-        <img src="assets/logo.png" alt="" class="chat-avatar" loading="lazy" />
+        <img src="/assets/logo-nav.png" alt="" class="chat-avatar" width="42" height="42" loading="lazy" />
         <div class="chat-id">
           <div class="chat-name">Antoni's Landscaping</div>
           <div class="chat-status"><span class="status-dot" aria-hidden="true"></span> Replies instantly</div>
@@ -355,6 +356,7 @@
       </header>
       <div class="chat-body" id="chat-body" role="log" aria-live="polite" aria-label="Conversation with Antoni's Landscaping"></div>
       <div class="chat-input-area" id="chat-input-area"></div>
+      <noscript><p class="chat-noscript">The instant estimator needs JavaScript. Call or text <a href="tel:+18183996318">(818) 399-6318</a> or email <a href="mailto:antonislandscaping@yahoo.com">antonislandscaping@yahoo.com</a> and we will get you a quote.</p></noscript>
     </div>
     <p class="chat-fallback">Prefer to call or text? <a href="tel:+18183996318">(818) 399-6318</a>. We pick up.</p>
   </div>
@@ -717,8 +719,11 @@
   const menuChips = table => Object.keys(table).map(k => ({ label: table[k].label, value: k }));
 
   // Asks "how many / how much", echoing the unit so the answer is unambiguous.
+  // MAX_QTY keeps a typo (or a prank) from producing an absurd "estimate".
+  const MAX_QTY = 100000;
+  const validQty = v => parseFloat(v) > 0 && parseFloat(v) <= MAX_QTY;
   function askQty(spec) {
-    return textInput(spec.ph, 'number', v => parseFloat(v) > 0, 'Amount in ' + spec.unit);
+    return textInput(spec.ph, 'number', validQty, 'Amount in ' + spec.unit);
   }
 
   async function runFlow() {
@@ -761,7 +766,7 @@
 
     } else if (state.service === 'drought') {
       await botSay("About how many square feet of lawn?");
-      state.qty = await textInput('e.g. 500', 'number', v => parseFloat(v) > 0, 'Lawn area in sq ft');
+      state.qty = await textInput('e.g. 500', 'number', validQty, 'Lawn area in sq ft');
       await botSay("Do you just want the turf taken out, or the full conversion?");
       state.droughtMode = await chips(menuChips(DROUGHT));
 
@@ -863,7 +868,7 @@
 </script>
 
 <!-- ============ FINAL CTA ============ -->
-<section class="final" style="--bg:url('assets/photos/12_string_lights_night_final_web.jpg');">
+<section class="final" style="--bg:url('/assets/photos/12_string_lights_night_final_web.jpg');">
   <div class="container">
     <span class="eyebrow">Ready when you are</span>
     <h2>Free on-site estimate. <em>Written quote within 48 hours.</em></h2>
